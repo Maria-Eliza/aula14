@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notebooks Galáxia - Início</title>
+    <!-- Link para a fonte Inter do Google Fonts para uma estética limpa e moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Link para ícones de menu (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Variáveis CSS para o modo noturno (padrão) */
+        :root {
+            --bg-primary: #0d1117; /* Fundo principal escuro */
+            --bg-secondary: #161b22; /* Fundo de seções e cabeçalho mais escuro */
+            --bg-tertiary: #21262d; /* Fundo para placeholders de mídia e cards de produto */
+            --text-primary: #e6edf3; /* Cor do texto principal (claro) */
+            --text-secondary: #c9d1d9; /* Cor do texto secundário */
+            --text-subtle: #6a737d; /* Cor do texto sutil/placeholder */
+            --accent-color: #58a6ff; /* Cor de destaque (azul NASA) */
+            --accent-color-glow: rgba(88, 166, 255, 0.7); /* Brilho do destaque */
+            --border-color: #30363d; /* Cor da borda */
+            --shadow-color: rgba(0, 0, 0, 0.5); /* Cor da sombra geral */
+            --shadow-card: rgba(0, 0, 0, 0.3); /* Sombra para cards de produto */
+            --shadow-card-hover: rgba(88, 166, 255, 0.2); /* Sombra de hover para cards */
+            --button-bg: #58a6ff; /* Fundo do botão */
+            --button-text: #0d1117; /* Texto do botão */
+            --button-hover-bg: #79c0ff; /* Fundo do botão ao passar o mouse */
+        }
+
+        /* Variáveis CSS para o modo diurno */
+        body.light-mode {
+            --bg-primary: #f0f2f5; /* Fundo principal claro */
+            --bg-secondary: #ffffff; /* Fundo de seções e cabeçalho mais claro */
+            --bg-tertiary: #e0e2e5; /* Fundo para placeholders de mídia e cards de produto */
+            --text-primary: #333333; /* Cor do texto principal (escuro) */
+            --text-secondary: #555555; /* Cor do texto secundário */
+            --text-subtle: #888888; /* Cor do texto sutil/placeholder */
+            --accent-color: #007bff; /* Cor de destaque (azul) */
+            --accent-color-glow: rgba(0, 123, 255, 0.4); /* Brilho do destaque */
+            --border-color: #cccccc; /* Cor da borda */
+            --shadow-color: rgba(0, 0, 0, 0.1); /* Cor da sombra geral */
+            --shadow-card: rgba(0, 0, 0, 0.1); /* Sombra para cards de produto */
+            --shadow-card-hover: rgba(0, 123, 255, 0.1); /* Sombra de hover para cards */
+            --button-bg: #007bff; /* Fundo do botão */
+            --button-text: #ffffff; /* Texto do botão */
+            --button-hover-bg: #0056b3; /* Fundo do botão ao passar o mouse */
+        }
+
+        /* Reset básico e tipografia */
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif; /* Fonte base */
+            background-color: var(--bg-primary); /* Fundo usando variável */
+            color: var(--text-primary); /* Cor do texto usando variável */
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+            transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave para o tema */
+        }
+
+        /* Estilo do cabeçalho principal */
+        header {
+            background-color: var(--bg-secondary); /* Fundo do cabeçalho usando variável */
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between; /* Distribui itens para as extremidades */
+            align-items: center;
+            position: sticky; /* Cabeçalho fixo no topo */
+            top: 0;
+            z-index: 1000; /* Garante que o cabeçalho fique acima de outros elementos */
+            box-shadow: 0 2px 10px var(--shadow-color); /* Sombra usando variável */
+            border-bottom: 1px solid var(--border-color); /* Linha sutil usando variável */
+            flex-wrap: wrap; /* Permite que os itens do cabeçalho quebrem linha se necessário */
+        }
+
+        /* Título principal da loja */
+        .site-title {
+            font-size: 2.5rem;
+            color: var(--accent-color); /* Azul vibrante usando variável */
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--accent-color-glow); /* Efeito de brilho usando variável */
+            flex-grow: 1; /* Permite que o título ocupe o espaço restante */
+            text-align: center; /* Centraliza o texto dentro do seu espaço */
+        }
+
+        /* Contêiner para o botão de alternância de tema e menu hambúrguer */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem; /* Espaço entre os controles */
+        }
+
+        /* Estilo para os botões de alternância (tema e menu) */
+        .theme-toggle,
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary); /* Cor do ícone usando variável */
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s ease; /* Transição suave */
+        }
+
+        .theme-toggle:hover,
+        .menu-toggle:hover {
+            color: var(--accent-color); /* Mudar cor ao passar o mouse */
+        }
+
+        /* Estilo da navegação (desktop) */
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex; /* Itens do menu em linha */
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--text-primary); /* Cor do link usando variável */
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 400;
+            transition: color 0.3s ease, text-shadow 0.3s ease; /* Transição suave */
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color); /* Mudar cor ao passar o mouse */
+            text-shadow: 0 0 8px var(--accent-color-glow); /* Efeito de brilho ao passar o mouse */
+        }
+
+        /* Oculta o menu hambúrguer em telas maiores (desktop) */
+        .menu-toggle {
+            display: none;
+        }
+
+        /* Container principal do conteúdo */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Seções de conteúdo */
+        .section {
+            background-color: var(--bg-secondary); /* Fundo da seção usando variável */
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .section h2 {
+            color: var(--accent-color);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 0 8px var(--accent-color-glow);
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            color: var(--text-secondary); /* Cor do parágrafo usando variável */
+            text-align: justify;
+        }
+
+        /* Estilo para botões de ação */
+        .btn {
+            display: inline-block;
+            background-color: var(--button-bg);
+            color: var(--button-text);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem; /* Espaço acima do botão */
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover-bg);
+            transform: translateY(-2px); /* Efeito de "levantar" */
+        }
+
+        /* Espaço para Imagem/Vídeo */
+        .media-placeholder {
+            background-color: var(--bg-tertiary); /* Fundo para a área de mídia usando variável */
+            height: 300px; /* Altura padrão para o espaço */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-style: italic;
+            color: var(--text-subtle); /* Cor do texto sutil usando variável */
+            border: 1px dashed var(--border-color); /* Borda tracejada usando variável */
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden; /* Garante que o conteúdo de mídia não transborde */
+        }
+
+        .media-placeholder img,
+        .media-placeholder video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Garante que a imagem/vídeo se ajuste sem cortar */
+        }
+
+        /* Grid para promoções/produtos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px var(--shadow-card);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 6px 25px var(--shadow-card-hover);
+        }
+
+        .product-card h3 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-card .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Estilos específicos para depoimentos */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px var(--shadow-card);
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-card p {
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .testimonial-card .author {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            text-align: right;
+            margin-top: 0.5rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Media Queries para responsividade */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 1.8rem;
+                text-align: center;
+                flex-basis: 100%;
+                margin-bottom: 1rem;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem;
+            }
+
+            .header-controls {
+                width: 100%;
+                justify-content: flex-end;
+                margin-top: -3.5rem;
+                margin-right: 1rem;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--bg-secondary);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 1rem 0;
+                border-top: 1px solid var(--border-color);
+                box-shadow: 0 4px 10px var(--shadow-color);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .section h2 {
+                font-size: 1.6rem;
+            }
+
+            .product-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="site-title">Notebooks Galáxia</div>
+        <div class="header-controls">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar Tema">
+                <!-- Ícone do sol para modo diurno, será trocado para lua no JS -->
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="menu-toggle" aria-label="Abrir Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <nav>
+            <ul>
+                <!-- Link para voltar ao início da página (home) -->
+                <li><a href="index.html">Início</a></li>
+                <!-- Links para as futuras páginas separadas -->
+                <li><a href="notebooks.html">Notebooks</a></li>
+                <li><a href="celulares.html">Celulares</a></li>
+                <li><a href="tablets.html">Tablets</a></li>
+                <li><a href="fones.html">Fones</a></li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Seção Principal de Destaque - Hero Section -->
+        <section id="top" class="section hero-section">
+            <h2>Tecnologia de Outro Mundo para Você</h2>
+            <p>Descubra o futuro em suas mãos com os produtos de alta performance da Galáxia. Prepare-se para decolar em produtividade e entretenimento.</p>
+            <!-- Espaço para Imagem/Vídeo Principal de Destaque (ex: um notebook com efeito de flutuação no espaço) -->
+            <div class="media-placeholder">
+                <p>Espaço para Imagem/Vídeo de Destaque (ex: notebook futurista, vídeo promocional)</p>
+                <!-- Exemplo de como você pode adicionar uma imagem: -->
+                <!-- <img src="https://placehold.co/1000x300/1e2329/e6edf3?text=Promoção+Estelar" alt="Promoção Estelar"> -->
+                <!-- Exemplo de como você pode adicionar um vídeo: -->
+                <!-- <video controls width="100%" height="auto" poster="https://placehold.co/1000x300/1e2329/e6edf3?text=Video+Promocional"> -->
+                <!--     <source src="seu-video-promocional.mp4" type="video/mp4"> -->
+                <!--     Seu navegador não suporta a tag de vídeo. -->
+                <!-- </video> -->
+            </div>
+            <!-- Botão que levará para a página de Notebooks (ou para uma página de promoções gerais) -->
+            <a href="notebooks.html" class="btn">Conferir Ofertas!</a>
+        </section>
+
+        <!-- Seção de Promoções -->
+        <section class="section promo-section">
+            <h2>Ofertas Incríveis, por Tempo Limitado!</h2>
+            <p>Não perca a chance de adquirir os melhores produtos com preços que só a Galáxia pode oferecer.</p>
+
+            <div class="product-grid">
+                <!-- Promoção de Notebook -->
+                <div class="product-card">
+                    <h3>Notebook Ultra Fino</h3>
+                    <p>Ideal para estudos e trabalho remoto. Leve e potente.</p>
+                    <div class="media-placeholder small">
+                        <p>Imagem Notebook Promoção</p>
+                        <!-- <img src="https://placehold.co/250x180/0d1117/79c0ff?text=Notebook+Oferta" alt="Notebook em oferta"> -->
+                    </div>
+                    <span class="price">De <del>R$ 4.500,00</del> por R$ 3.899,00</span>
+                    <button class="btn">Comprar</button>
+                </div>
+
+                <!-- Promoção de Celular -->
+                <div class="product-card">
+                    <h3>Smartphone Cometa</h3>
+                    <p>Fotos nítidas e desempenho rápido. Capture seus momentos!</p>
+                    <div class="media-placeholder small">
+                        <p>Imagem Celular Promoção</p>
+                        <!-- <img src="https://placehold.co/250x180/0d1117/79c0ff?text=Celular+Oferta" alt="Celular em oferta"> -->
+                    </div>
+                    <span class="price">De <del>R$ 2.100,00</del> por R$ 1.799,00</span>
+                    <button class="btn">Comprar</button>
+                </div>
+
+                <!-- Promoção de Tablet -->
+                <div class="product-card">
+                    <h3>Tablet Estelar</h3>
+                    <p>Perfeito para leitura e entretenimento em viagens.</p>
+                    <div class="media-placeholder small">
+                        <p>Imagem Tablet Promoção</p>
+                        <!-- <img src="https://placehold.co/250x180/0d1117/79c0ff?text=Tablet+Oferta" alt="Tablet em oferta"> -->
+                    </div>
+                    <span class="price">De <del>R$ 1.600,00</del> por R$ 1.350,00</span>
+                    <button class="btn">Comprar</button>
+                </div>
+
+                <!-- Promoção de Fone -->
+                <div class="product-card">
+                    <h3>Fone de Ouvido Órbita</h3>
+                    <p>Qualidade de som premium e isolamento de ruído.</p>
+                    <div class="media-placeholder small">
+                        <p>Imagem Fone Promoção</p>
+                        <!-- <img src="https://placehold.co/250x180/0d1117/79c0ff?text=Fone+Oferta" alt="Fone em oferta"> -->
+                    </div>
+                    <span class="price">De <del>R$ 700,00</del> por R$ 599,00</span>
+                    <button class="btn">Comprar</button>
+                </div>
+            </div>
+            <!-- Botão para ver todas as promoções, pode levar para uma página de promoções futuras se houver muitas -->
+            <a href="#" class="btn" style="display: block; width: fit-content; margin: 2rem auto 0;">Ver Todas as Promoções</a>
+        </section>
+
+        <!-- Seção de Depoimentos de Clientes -->
+        <section class="section testimonials-section">
+            <h2>O Que Nossos Clientes Dizem</h2>
+            <p>A satisfação dos nossos exploradores é a nossa maior recompensa. Veja o que eles estão falando sobre a Notebooks Galáxia!</p>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"O notebook que comprei é incrível! Super rápido e com um design que me faz sentir no futuro. O suporte foi estelar!"</p>
+                    <div class="author">- Ana Paula, Engenheira Espacial</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Precisava de um celular potente para o trabalho e encontrei na Notebooks Galáxia o modelo perfeito. Entrega super rápida e atendimento de primeira!"</p>
+                    <div class="author">- Carlos Eduardo, Astrônomo Amador</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Meu novo tablet é essencial para os estudos. Leve, com tela vibrante e bateria que dura muito. Recomendo a todos os estudantes do cosmos!"</p>
+                    <div class="author">- Bia Santos, Estudante de Astrofísica</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Os fones de ouvido são de outro mundo! O som é impecável e o cancelamento de ruído me ajuda a focar na minha pesquisa. Nota 10!"</p>
+                    <div class="author">- Dr. Ricardo Almeida, Cientista Planetário</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre a Experiência (Mantida, mas pode ser mais breve ou direcionar para a página 'sobre.html') -->
+        <section id="about-section" class="section about-section">
+            <h2>Nossa Missão: Inovação e Suporte Estelar</h2>
+            <p>Na Notebooks Galáxia, nossa missão é fornecer não apenas tecnologia de ponta, mas também um suporte estelar. Contamos com especialistas prontos para guiar você na escolha do equipamento ideal para sua jornada digital, garantindo que sua experiência seja tão grandiosa quanto o próprio cosmos.</p>
+            <!-- Espaço para Imagem/Vídeo Institucional -->
+            <div class="media-placeholder">
+                <p>Espaço para Imagem/Vídeo Institucional</p>
+                <!-- <img src="https://placehold.co/1000x300/1e2329/e6edf3?text=Nossa+Missão+Inovadora" alt="Nossa Missão Inovadora"> -->
+            </div>
+            <a href="sobre.html" class="btn" style="display: block; width: fit-content; margin: 2rem auto 0;">Saiba Mais Sobre Nós</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Notebooks Galáxia. Todos os direitos reservados. | Uma jornada tecnológica ao seu alcance.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('nav ul');
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+
+            // Função para aplicar o tema salvo
+            const applyTheme = (theme) => {
+                if (theme === 'light') {
+                    body.classList.add('light-mode');
+                    // Altera o ícone para lua (representando o modo escuro a ser ativado)
+                    themeToggle.querySelector('i').classList.remove('fa-sun');
+                    themeToggle.querySelector('i').classList.add('fa-moon');
+                } else {
+                    body.classList.remove('light-mode');
+                    // Altera o ícone para sol (representando o modo claro a ser ativado)
+                    themeToggle.querySelector('i').classList.remove('fa-moon');
+                    themeToggle.querySelector('i').classList.add('fa-sun');
+                }
+            };
+
+            // Carrega o tema salvo do localStorage ou define como 'dark' por padrão
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            applyTheme(savedTheme);
+
+            // Event Listener para alternar o tema
+            themeToggle.addEventListener('click', () => {
+                if (body.classList.contains('light-mode')) {
+                    applyTheme('dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    applyTheme('light');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // Event Listener para o menu hambúrguer
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active'); // Alterna a classe 'active' para mostrar/esconder o menu
+                    const icon = menuToggle.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times'); // Muda para ícone 'X' quando o menu está aberto
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars'); // Volta para ícone de barras quando o menu está fechado
+                    }
+                });
+
+                // Adiciona evento de clique a todos os links do menu para fechar o menu ao navegar
+                const navLinks = navMenu.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        // Como estamos navegando para outras páginas, o comportamento padrão do link é suficiente.
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            menuToggle.querySelector('i').classList.remove('fa-times');
+                            menuToggle.querySelector('i').classList.add('fa-bars');
+                        }
+                    });
+                });
+            } else {
+                console.error("Elementos de menu não encontrados. Verifique as classes 'menu-toggle' e 'nav ul'.");
+            }
+        });
+    </script>
+</body>
+</html>
